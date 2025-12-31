@@ -1,0 +1,100 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "open-projects",
+  "title": "Open Projects",
+  "description": "快速打开 /Users/toadmin/src 目录下的项目",
+  "icon": "icon.png",
+  "author": "toadmin",
+  "categories": [
+    "Developer Tools",
+    "Productivity"
+  ],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "index",
+      "title": "Open Projects",
+      "description": "搜索并打开项目",
+      "mode": "view",
+      "keywords": ["project", "open", "cursor", "code"],
+      "preferences": [
+        {
+          "name": "projectDirectory",
+          "type": "textfield",
+          "required": true,
+          "title": "项目目录",
+          "description": "项目所在的目录路径",
+          "default": "/Users/toadmin/src",
+          "placeholder": "/Users/toadmin/src"
+        },
+        {
+          "name": "displayMode",
+          "type": "dropdown",
+          "required": false,
+          "title": "显示模式",
+          "description": "选择项目的显示方式",
+          "default": "flat",
+          "data": [
+            { "title": "扁平化", "value": "flat" },
+            { "title": "分类分组", "value": "grouped" }
+          ]
+        },
+        {
+          "name": "maxDepth",
+          "type": "textfield",
+          "required": false,
+          "title": "最大递归深度",
+          "description": "递归搜索项目的最大深度（默认：3）",
+          "default": "3",
+          "placeholder": "3"
+        },
+        {
+          "name": "categoryDirs",
+          "type": "textfield",
+          "required": false,
+          "title": "分类目录",
+          "description": "分类目录名称，逗号分隔（如：个人代码,公司代码）。留空则自动获取第一层目录作为分类",
+          "default": "",
+          "placeholder": "留空则自动获取"
+        },
+        {
+          "name": "showGitBranch",
+          "type": "checkbox",
+          "required": false,
+          "label": "显示 Git 分支",
+          "default": true,
+          "description": "在项目列表中显示 Git 分支信息"
+        },
+        {
+          "name": "showLastModified",
+          "type": "checkbox",
+          "required": false,
+          "label": "显示最后修改时间",
+          "default": true,
+          "description": "在项目列表中显示最后修改时间"
+        }
+      ]
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.69.0",
+    "@raycast/utils": "^1.10.0"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^1.0.11",
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.0.28",
+    "eslint": "^8.56.0",
+    "prettier": "^3.1.1",
+    "typescript": "^5.3.3"
+  },
+  "scripts": {
+    "build": "ray build -e dist",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "prepublishOnly": "echo \"\\n\\nIt seems like you are trying to publish the Raycast extension to npm.\\n\\nIf you did intend to publish it to npm, remove the \\`prepublishOnly\\` script and rerun \\`npm publish\\` again.\\n\\nIf you wanted to publish it to the Raycast Store instead, use \\`npm run publish\\` instead.\\n\\n\" && exit 1",
+    "publish": "npx @raycast/api@latest publish"
+  }
+}
+
